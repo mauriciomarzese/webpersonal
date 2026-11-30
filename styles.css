@@ -719,3 +719,5 @@ footer{border-top:1px solid rgba(200,100,59,.35)}
 .plans-note{text-align:center;color:var(--muted-ink);margin:22px 0 0}
 .plans-sec .center-head{text-align:center}
 @media (max-width:760px){.plans{grid-template-columns:1fr}}
+.sres{font-weight:800;color:var(--blue-deep);margin:0 0 6px;font-size:1.02rem}
+.sline{margin:26px 0 0;color:#3A3F3A;max-width:62ch}
