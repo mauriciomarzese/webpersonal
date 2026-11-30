@@ -273,3 +273,15 @@ var META_PIXEL_ID = "1110218368419584";
   function f() { hd.classList.toggle('scrolled', (window.pageYOffset || document.documentElement.scrollTop) > 40); }
   window.addEventListener('scroll', f, { passive: true }); f();
 })();
+
+/* Aparición suave al scrollear */
+(function () {
+  var els = [].slice.call(document.querySelectorAll('.rv'));
+  if (!els.length) return;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+  els.forEach(function (e) { io.observe(e); });
+})();

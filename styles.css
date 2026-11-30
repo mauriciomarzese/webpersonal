@@ -721,3 +721,40 @@ footer{border-top:1px solid rgba(200,100,59,.35)}
 @media (max-width:760px){.plans{grid-template-columns:1fr}}
 .sres{font-weight:800;color:var(--blue-deep);margin:0 0 6px;font-size:1.02rem}
 .sline{margin:26px 0 0;color:#3A3F3A;max-width:62ch}
+
+/* ===== Sistema + piezas sueltas ===== */
+.sys{margin-top:34px;background:var(--ink);color:#fff;border-radius:6px;padding:34px;position:relative;overflow:hidden}
+.sys::before{content:"";position:absolute;right:-12%;top:-40%;width:55%;aspect-ratio:1;background:radial-gradient(closest-side,rgba(169,211,143,.22),transparent);animation:sysglow 14s ease-in-out infinite alternate;pointer-events:none}
+.sys>*{position:relative}
+.sys-top{display:flex;gap:28px;justify-content:space-between;align-items:flex-end;flex-wrap:wrap}
+.sys-top>div{flex:1 1 420px;min-width:0}
+.sys-tag{display:inline-block;font-size:.74rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--green);margin-bottom:10px}
+.sys h3{font-size:1.7rem;line-height:1.15;color:#fff;max-width:22ch;text-wrap:balance}
+.sys-top p{color:#C9D1CB;margin:12px 0 0;max-width:56ch}
+.stages{list-style:none;margin:30px 0 0;padding:26px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;border-top:1px solid #34403A;position:relative}
+.stages::after{content:"";position:absolute;top:-4px;left:0;width:7px;height:7px;border-radius:50%;background:var(--green);animation:sysrun 6s var(--ease,cubic-bezier(.19,1,.22,1)) infinite}
+.stage{min-width:0;padding:6px 0;transition:transform .7s cubic-bezier(.19,1,.22,1)}
+.stage:hover{transform:translateY(-4px)}
+.stage .n{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:1.5px solid var(--green);color:var(--green);font-weight:800;font-size:.85rem;margin-bottom:12px}
+.stage:nth-child(3) .n{background:var(--green);color:var(--ink);animation:syspulse 2.4s ease-out infinite}
+.stage b{display:block;font-size:1.25rem;color:#fff}
+.stage small{display:block;color:#A8B3AC;margin:2px 0 12px;font-size:.92rem}
+.stage ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.stage li{font-size:.92rem;font-weight:600;color:#E8EDE9;padding-left:16px;position:relative}
+.stage li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--green)}
+.sep{margin:38px 0 0;display:flex;align-items:center;gap:16px;color:var(--muted-ink);font-weight:700;font-size:.92rem}
+.sep::before,.sep::after{content:"";flex:1;height:1px;background:#DDD5C2}
+.svc4.four{grid-template-columns:repeat(4,1fr);margin-top:22px}
+.svc4.four .scard{padding:22px;transition:border-color .45s,background .45s,transform .8s cubic-bezier(.19,1,.22,1)}
+.svc4.four .scard:hover{transform:translateY(-4px)}
+@media (max-width:1000px){.svc4.four{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:760px){.sys{padding:24px 20px}.stages{grid-template-columns:1fr}.svc4.four{grid-template-columns:1fr}.sys h3{font-size:1.4rem}}
+@keyframes sysglow{to{transform:translate3d(-6%,8%,0) scale(1.12)}}
+@keyframes sysrun{0%{left:0;opacity:0}8%{opacity:1}92%{opacity:1}100%{left:calc(100% - 7px);opacity:0}}
+@keyframes syspulse{0%{box-shadow:0 0 0 0 rgba(169,211,143,.5)}80%,100%{box-shadow:0 0 0 14px rgba(169,211,143,0)}}
+/* aparición al scrollear (solo con JS y sin "reducir movimiento") */
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity 1.1s cubic-bezier(.19,1,.22,1),transform 1.1s cubic-bezier(.19,1,.22,1)}
+.js .rv.in{opacity:1;transform:none}
+.js .stage{opacity:0;transform:translateY(16px)}
+.js .sys.in .stage{opacity:1;transform:none;transition:opacity .9s calc(var(--i)*140ms + .3s) cubic-bezier(.19,1,.22,1),transform .9s calc(var(--i)*140ms + .3s) cubic-bezier(.19,1,.22,1)}
+@media (prefers-reduced-motion:reduce){.js .rv,.js .stage{opacity:1!important;transform:none!important;transition:none!important}.sys::before,.stages::after,.stage:nth-child(3) .n{animation:none}}
