@@ -216,14 +216,14 @@ function layout({ url, title, desc, ogImage, ogType, ld, current, body }) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#171A18">
+<meta name="theme-color" content="#151916">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="${url}">
 <meta property="og:type" content="${ogType}">
 <meta property="og:locale" content="es_AR">
-<meta property="og:site_name" content="Mauricio Marzese">
+<meta property="og:site_name" content="Marzese Media">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${url}">
@@ -305,7 +305,7 @@ for (const x of posts) {
     inLanguage: 'es-AR',
     mainEntityOfPage: url,
     author: { '@type': 'Person', name: 'Mauricio Marzese', url: SITE + '/' },
-    publisher: { '@type': 'Person', name: 'Mauricio Marzese' },
+    publisher: { '@type': 'Organization', name: 'Marzese Media', url: SITE + '/' },
     ...(x.portada ? { image: SITE + x.portada } : {}),
   };
   const body = `<section class="s-blue post-head">
@@ -328,7 +328,7 @@ for (const x of posts) {
 ${cta()}`;
   const dir = path.join(ROOT, 'blog', x.slug);
   await fs.mkdir(dir, { recursive: true });
-  await fs.writeFile(path.join(dir, 'index.html'), layout({ url, title: `${x.title} | Mauricio Marzese`, desc: x.desc, ogImage: x.portada ? SITE + x.portada : '', ogType: 'article', ld, current: 'blog', body }));
+  await fs.writeFile(path.join(dir, 'index.html'), layout({ url, title: `${x.title} | Marzese Media`, desc: x.desc, ogImage: x.portada ? SITE + x.portada : '', ogType: 'article', ld, current: 'blog', body }));
 }
 
 /* índice del blog */
@@ -367,11 +367,11 @@ await fs.writeFile(
   path.join(ROOT, 'blog', 'index.html'),
   layout({
     url: SITE + '/blog/',
-    title: 'Blog de Marketing Digital | Mauricio Marzese',
+    title: 'Blog de Marketing Digital | Marzese Media',
     desc: 'Artículos sobre contenido, anuncios en Meta Ads y ventas por WhatsApp para negocios.',
     ogImage: '',
     ogType: 'website',
-    ld: { '@context': 'https://schema.org', '@type': 'Blog', name: 'Blog de Mauricio Marzese', url: SITE + '/blog/', inLanguage: 'es-AR' },
+    ld: { '@context': 'https://schema.org', '@type': 'Blog', name: 'Blog de Marzese Media', url: SITE + '/blog/', inLanguage: 'es-AR' },
     current: 'blog',
     body: indexBody,
   })

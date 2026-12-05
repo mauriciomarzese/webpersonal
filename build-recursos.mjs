@@ -99,14 +99,14 @@ async function main() {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#171A18">
+<meta name="theme-color" content="#151916">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 ${index ? '' : '<meta name="robots" content="noindex, nofollow">\n'}<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="${url}">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_AR">
-<meta property="og:site_name" content="Mauricio Marzese">
+<meta property="og:site_name" content="Marzese Media">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${url}">
@@ -169,7 +169,7 @@ ${extraScript}
     path.join(ROOT, 'recursos', 'index.html'),
     layout({
       url: SITE + '/recursos/',
-      title: 'Recursos gratuitos para tu negocio | Mauricio Marzese',
+      title: 'Recursos gratuitos para tu negocio | Marzese Media',
       desc: 'Guías, plantillas y checklists gratuitos sobre contenido, anuncios y ventas por WhatsApp para negocios.',
       body: `${head('Recursos', 'Recursos gratuitos <span class="hl">para tu negocio</span>', 'Dejá tu nombre y correo y descargalo al instante.')}
 
@@ -222,7 +222,7 @@ ${extraScript}
       path.join(dir, 'index.html'),
       layout({
         url: `${SITE}/recursos/${x.slug}/`,
-        title: `${x.title} | Recursos | Mauricio Marzese`,
+        title: `${x.title} | Recursos | Marzese Media`,
         desc: x.desc || `Recurso gratuito: ${x.title}`,
         body,
         extraScript: formScript,
@@ -264,7 +264,7 @@ ${extraScript}
 </script>`;
   await fs.writeFile(
     path.join(ROOT, 'recursos', 'gracias', 'index.html'),
-    layout({ url: SITE + '/recursos/gracias/', title: 'Gracias | Mauricio Marzese', desc: 'Tu recurso gratuito.', body: graciasBody, index: false, extraScript: gScript })
+    layout({ url: SITE + '/recursos/gracias/', title: 'Gracias | Marzese Media', desc: 'Tu recurso gratuito.', body: graciasBody, index: false, extraScript: gScript })
   );
 
   /* ---------- menú y footer del resto del sitio ---------- */
