@@ -1,0 +1,43 @@
+name: Deploy a Hostinger
+# Construye el blog/recursos (Notion) y sube el sitio a Hostinger por FTP.
+# Está apagado hasta que crees la variable HOSTINGER_DEPLOY = true (Settings > Variables > Actions).
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+concurrency:
+  group: deploy-hostinger
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: ${{ vars.HOSTINGER_DEPLOY == 'true' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Construir blog y recursos desde Notion
+        run: node build-blog.mjs
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          SITE_URL: ${{ vars.SITE_URL || 'https://marzesemedia.com' }}
+      - name: Armar carpeta a publicar
+        run: |
+          mkdir dist
+          rsync -a --exclude='.git' --exclude='.github' --exclude='dist' --exclude='node_modules' \
+            --exclude='worker.js' --exclude='wrangler.jsonc' --exclude='build-*.mjs' \
+            --exclude='api/config.php' --exclude='IMG_3581.jpeg' ./ dist/
+      - name: Subir a Hostinger
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.HOSTINGER_FTP_SERVER }}
+          username: ${{ secrets.HOSTINGER_FTP_USER }}
+          password: ${{ secrets.HOSTINGER_FTP_PASSWORD }}
+          protocol: ${{ vars.HOSTINGER_FTP_PROTOCOL || 'ftps' }}
+          local-dir: ./dist/
+          server-dir: ${{ secrets.HOSTINGER_FTP_DIR || '/public_html/' }}
+          exclude: |
+            **/api/config.php
