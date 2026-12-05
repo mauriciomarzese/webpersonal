@@ -7,7 +7,7 @@ import path from 'node:path';
 const TOKEN = process.env.NOTION_TOKEN;
 const DB = (process.env.NOTION_RECURSOS_DB || 'c9062b0aa21f4816b841f5a9af473f8c').replace(/-/g, '');
 const API = process.env.NOTION_API_BASE || 'https://api.notion.com';
-const SITE = process.env.SITE_URL || 'https://mauriciomarzese.com';
+const SITE = process.env.SITE_URL || 'https://marzesemedia.com';
 const ROOT = process.cwd();
 
 

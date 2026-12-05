@@ -10,7 +10,7 @@ try { await import('./build-recursos.mjs'); } catch (e) { console.log('[recursos
 const TOKEN = process.env.NOTION_TOKEN;
 const DB = (process.env.NOTION_BLOG_DB || '741195c4c9324acabb2591b83d006f57').replace(/-/g, '');
 const API = process.env.NOTION_API_BASE || 'https://api.notion.com';
-const SITE = process.env.SITE_URL || 'https://mauriciomarzese.com';
+const SITE = process.env.SITE_URL || 'https://marzesemedia.com';
 const ROOT = process.cwd();
 
 if (!TOKEN) {
