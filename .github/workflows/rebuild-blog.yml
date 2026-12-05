@@ -1,7 +1,8 @@
-name: Reconstruir sitio
+name: Reconstruir sitio (Cloudflare, desactivado)
+# El sitio ahora se publica en Hostinger con deploy-hostinger.yml.
+# mauriciomarzese.com redirige a marzesemedia.com, así que el Worker ya no recibe visitas.
+# Queda solo la ejecución manual por si hiciera falta reconstruir el Worker.
 on:
-  schedule:
-    - cron: "*/30 * * * *"
   workflow_dispatch:
 jobs:
   rebuild:
