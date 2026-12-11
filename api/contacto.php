@@ -46,9 +46,7 @@ $cuerpo = "Nueva consulta desde marzesemedia.com/contacto/\n\n"
     . "Nombre: $nombre\nEmail: $correo\nWhatsApp: " . ($whatsapp ?: '-') . "\nEmpresa: " . ($empresa ?: '-')
     . "\nServicio: $servicio\n\nMensaje:\n$mensaje\n\n"
     . ($guardada ? 'Quedó guardada en Notion (Consultas web).' : 'ATENCIÓN: no se pudo guardar en Notion.') . "\n";
-$asunto = '=?UTF-8?B?' . base64_encode("Consulta web: $nombre ($servicio)") . '?=';
-$cabeceras = "From: Marzese Media web <$para>\r\nReply-To: $correo\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: 8bit";
-$enviado = @mail($para, $asunto, $cuerpo, $cabeceras);
+$enviado = enviar_mail($para, "Consulta web: $nombre ($servicio)", $cuerpo, $correo);
 
 if (!$guardada && !$enviado) $volver('e=2');
 $volver('ok=1');

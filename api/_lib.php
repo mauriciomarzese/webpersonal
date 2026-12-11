@@ -86,3 +86,47 @@ function notion_crear(string $db, array $properties): array {
     if ($status < 200 || $status >= 300) { error_log("Notion respondió $status: $body"); return [false, $status ?: 502]; }
     return [true, $status];
 }
+
+// Manda un mail de texto. Si config.php tiene 'smtp_pass', lo manda autenticado por SMTP
+// desde la casilla (firmado con DKIM, no cae en spam). Si no, usa mail() del servidor.
+function enviar_mail(string $para, string $asunto, string $cuerpo, string $responder_a = ''): bool {
+    $c = cfg();
+    $de = $c['smtp_user'] ?? $para;
+    $asunto_enc = '=?UTF-8?B?' . base64_encode($asunto) . '?=';
+    $cab = "From: =?UTF-8?B?" . base64_encode('Marzese Media web') . "?= <$de>\r\n"
+         . ($responder_a !== '' ? "Reply-To: $responder_a\r\n" : '')
+         . "MIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64";
+    $cuerpo_enc = chunk_split(base64_encode($cuerpo));
+    $pass = $c['smtp_pass'] ?? '';
+    if ($pass === '') return @mail($para, $asunto_enc, $cuerpo_enc, $cab, '-f' . $de);
+
+    $host = $c['smtp_host'] ?? 'smtp.hostinger.com';
+    $fp = @stream_socket_client("ssl://$host:465", $errno, $errstr, 15);
+    if (!$fp) { error_log("SMTP: no conecta ($errstr)"); return @mail($para, $asunto_enc, $cuerpo_enc, $cab, '-f' . $de); }
+    stream_set_timeout($fp, 15);
+    $leer = function () use ($fp) { $r = ''; while (($l = fgets($fp, 515)) !== false) { $r .= $l; if (isset($l[3]) && $l[3] === ' ') break; } return $r; };
+    $cmd = function (string $linea, string $espera) use ($fp, $leer) {
+        if ($linea !== '') fwrite($fp, $linea . "\r\n");
+        $r = $leer();
+        if (strpos($r, $espera) !== 0) throw new Exception(trim($r));
+    };
+    try {
+        $cmd('', '220');
+        $cmd('EHLO ' . ($_SERVER['HTTP_HOST'] ?? 'localhost'), '250');
+        $cmd('AUTH LOGIN', '334');
+        $cmd(base64_encode($de), '334');
+        $cmd(base64_encode($pass), '235');
+        $cmd("MAIL FROM:<$de>", '250');
+        $cmd("RCPT TO:<$para>", '250');
+        $cmd('DATA', '354');
+        $msg = "To: <$para>\r\nSubject: $asunto_enc\r\nDate: " . date('r') . "\r\nMessage-ID: <" . bin2hex(random_bytes(12)) . '@' . substr(strrchr($de, '@'), 1) . ">\r\n$cab\r\n\r\n$cuerpo_enc";
+        $cmd(str_replace("\n.", "\n..", $msg) . "\r\n.", '250');
+        fwrite($fp, "QUIT\r\n");
+        fclose($fp);
+        return true;
+    } catch (Exception $e) {
+        error_log('SMTP: ' . $e->getMessage());
+        fclose($fp);
+        return @mail($para, $asunto_enc, $cuerpo_enc, $cab, '-f' . $de);
+    }
+}
