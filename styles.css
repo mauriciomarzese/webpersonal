@@ -977,3 +977,30 @@ footer .foot-legal a:hover,.foot-legal .cookie-open:hover{color:#fff}
 .legal code{font-size:.82rem;background:#F0EBDF;padding:1px 5px;border-radius:3px}
 .contact-privacy{font-size:.88rem}
 @media (max-width:900px){.legal-grid{grid-template-columns:minmax(0,1fr);gap:28px}.legal-toc{position:static}.legal-sec{padding:48px 0 64px}}
+
+/* ---------- Páginas de caso de éxito ---------- */
+.ccase-go{margin-top:auto;padding-top:12px;font-weight:700;font-size:.92rem;color:var(--blue-deep);text-decoration:none}
+.ccase-go:hover{text-decoration:underline}
+.clogo-t{display:grid;place-items:center;font-weight:800;font-size:1.05rem;color:var(--ink);letter-spacing:.02em}
+.case-top{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;max-width:1040px;margin:0 auto}
+.case-top>*{min-width:0}
+.case-ficha{margin:18px 0 0;display:grid;gap:0;border-top:1.5px solid #DDD5C2}
+.case-ficha div{display:grid;grid-template-columns:130px 1fr;gap:16px;padding:14px 0;border-bottom:1.5px solid #DDD5C2}
+.case-ficha dt{font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-ink);padding-top:3px}
+.case-ficha dd{margin:0;font-weight:600;color:var(--ink)}
+.case-ficha dd a{color:var(--blue-deep)}
+.case-stat{margin-top:26px;padding:20px 22px}
+.case-stat b{font-size:2.6rem}
+.case-small{margin-top:8px;font-size:.82rem;color:var(--muted-ink)}
+.case-media .reel{max-width:300px;margin:0 auto;border-radius:8px;overflow:hidden;box-shadow:0 18px 40px rgba(21,25,22,.18)}
+.case-media-c{margin-top:40px}
+.case-shot{display:block;border:1.5px solid #DDD5C2;border-radius:8px;overflow:hidden;background:#fff;text-decoration:none;box-shadow:0 18px 40px rgba(21,25,22,.14);transition:border-color .45s}
+.case-shot:hover{border-color:var(--blue-deep)}
+.case-shot img{display:block;width:100%;height:auto}
+.case-shot span{display:block;padding:12px 16px;font-weight:700;font-size:.92rem;color:var(--ink)}
+.case-svc{grid-template-columns:repeat(3,1fr);margin-top:44px}
+@media (max-width:900px){
+  .case-top{grid-template-columns:1fr;gap:40px}
+  .case-svc{grid-template-columns:1fr}
+  .case-ficha div{grid-template-columns:100px 1fr}
+}
