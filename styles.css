@@ -1014,3 +1014,41 @@ footer .foot-legal a:hover,.foot-legal .cookie-open:hover{color:#fff}
 .tbar svg.gico path{fill:var(--green);stroke:none}
 .gmore{text-align:center;margin-top:26px}
 .gmore .go{color:#fff}
+
+/* Contacto: datos + formulario */
+.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start;text-align:left}
+.contact-info h2{margin:14px 0 12px}
+.contact-info .csub{margin:0 0 26px;color:var(--muted-ink);font-size:1.05rem;line-height:1.6}
+.clist{list-style:none;margin:0;padding:0;border-top:1px solid var(--blue-line)}
+.clist li{border-bottom:1px solid var(--blue-line)}
+.clist a,.clist li>div{display:flex;align-items:center;gap:16px;padding:16px 4px;color:var(--ink);text-decoration:none}
+.clist a:hover{background:var(--blue-soft)}
+.clist small,.csocial small{display:block;font-size:.7rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--blue-deep);margin-bottom:3px}
+.clist span{flex:1;font-weight:500;line-height:1.4}
+.clist i{font-style:normal;color:var(--muted-ink)}
+.cico{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--blue-line);display:grid;place-items:center}
+.cico svg{width:19px;height:19px;fill:none;stroke:var(--blue-deep);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.clist .cico+span small{margin-bottom:2px}
+.csocial{margin-top:24px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.csocial small{width:100%;margin:0}
+.csocial a{color:var(--ink);font-weight:600}
+.kform{background:#fff;border:1px solid var(--blue-line);border-radius:6px;padding:30px;display:grid;gap:16px;box-shadow:0 30px 60px -40px rgba(0,0,0,.45)}
+.krow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.kform label{display:block;font-size:.85rem;font-weight:700;color:var(--ink)}
+.kform label b{color:var(--blue-deep)}
+.kform input[type=text],.kform input[type=email],.kform input[type=tel],.kform select,.kform textarea{width:100%;font:inherit;font-size:16px;font-weight:400;color:var(--ink);background:#fff;border:1.5px solid var(--blue-line);border-radius:4px;padding:12px 13px}
+.kform label>:is(input,select,textarea){display:block;margin-top:7px}
+.kform textarea{resize:vertical;min-height:120px}
+.clist .cico{flex:none}
+.kform :is(input,select,textarea):focus{outline:3px solid #FFD84D;outline-offset:1px;border-color:var(--blue-deep)}
+.kform .kcheck{display:flex;gap:10px;align-items:flex-start;font-weight:500!important;color:var(--muted-ink)!important}
+.kform .kcheck input{margin:2px 0 0;flex:none;width:18px;height:18px;margin-top:2px;accent-color:var(--blue-deep)}
+.khp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.kfoot{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.kfoot .btn{border:0;cursor:pointer}
+.kfoot .btn[disabled]{opacity:.6;cursor:wait}
+.kfoot small{color:var(--muted-ink)}
+.kmsg{margin:0;padding:12px 14px;border-radius:4px;font-size:.92rem;line-height:1.5}
+.kmsg.ok{background:#E8F3DF;color:#234018}
+.kmsg.e1,.kmsg.e2{background:#FDECEC;color:#6B1E1E}
+@media (max-width:900px){.contact-grid{grid-template-columns:1fr;gap:36px}.krow{grid-template-columns:1fr}.kform{padding:22px 18px}}
