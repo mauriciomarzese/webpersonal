@@ -924,3 +924,56 @@ footer .wrap.foot-bottom{display:flex;justify-content:space-between;align-items:
   .links .sub a::after{display:none}
   .links .sub .sub-all{border-top:0;margin:0;padding:0}
 }
+
+/* Aviso de cookies */
+.cookie-box{position:fixed;left:20px;bottom:20px;z-index:1000;width:min(440px,calc(100% - 40px));background:#151916;color:#E4E9E5;border:1px solid rgba(255,255,255,.12);border-radius:6px;padding:22px 22px 18px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);font-size:.9rem;line-height:1.55;opacity:0;transform:translateY(12px);transition:opacity .25s ease,transform .25s ease}
+.cookie-box.show{opacity:1;transform:none}
+.cookie-t{margin:0 0 6px;font-weight:800;font-size:1.02rem;color:#fff}
+.cookie-d{margin:0;color:#B9C1BA}
+.cookie-box a{color:var(--green);font-weight:600}
+.cookie-opts{display:grid;gap:10px;margin:16px 0 4px}
+.cookie-opts[hidden]{display:none}
+.cookie-opts label{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border:1px solid rgba(255,255,255,.1);border-radius:4px;cursor:pointer}
+.cookie-opts input{margin-top:3px;accent-color:#B7E38A;width:16px;height:16px;flex:none}
+.cookie-opts span{color:#B9C1BA;font-size:.85rem}
+.cookie-opts b{display:block;color:#fff;font-size:.9rem}
+.cookie-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.ck-b{flex:1 1 auto;padding:11px 14px;border-radius:4px;font:inherit;font-weight:700;font-size:.86rem;cursor:pointer;border:1.5px solid rgba(255,255,255,.28);background:transparent;color:#fff;transition:background .2s,border-color .2s}
+.ck-b:hover{border-color:#fff}
+.ck-yes{background:var(--green);border-color:var(--green);color:var(--ink)}
+.ck-yes:hover{background:#c9ec9f;border-color:#c9ec9f}
+@media (max-width:600px){.cookie-box{left:10px;right:10px;bottom:10px;width:auto;padding:18px 16px 14px}.ck-b{flex:1 1 100%}.ck-yes{order:-1}}
+
+/* Footer: enlaces legales */
+.foot-legal{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center}
+footer .foot-legal a,.foot-legal .cookie-open{color:#7F877F;text-decoration:none;margin:0}
+.foot-legal .cookie-open{background:none;border:0;padding:0;font:inherit;cursor:pointer}
+footer .foot-legal a:hover,.foot-legal .cookie-open:hover{color:#fff}
+@media (max-width:900px){footer .wrap.foot-bottom{flex-direction:column;align-items:flex-start}}
+
+/* Páginas legales */
+.legal-hero{padding-bottom:72px}
+.legal-sec{padding:80px 0 100px}
+.legal-grid{display:grid;grid-template-columns:240px minmax(0,1fr);gap:56px;align-items:start;max-width:1060px}
+.legal-toc{position:sticky;top:100px;font-size:.88rem}
+.legal-toc>span{display:block;font-size:.74rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--blue-deep);margin-bottom:12px}
+.legal-toc ol{list-style:none;margin:0;padding:0 0 0 14px;border-left:2px solid var(--blue-line);display:grid;gap:9px}
+.legal-toc a{color:#3A3F3A;text-decoration:none}
+.legal-toc a:hover{color:var(--blue-deep)}
+.legal{max-width:720px;color:#2E332F;font-size:1rem;line-height:1.75}
+.legal section{padding-bottom:36px;margin-bottom:36px;border-bottom:1px solid #E4DCCB;scroll-margin-top:100px}
+.legal section:last-child{border-bottom:0;margin-bottom:0}
+.legal h2{font-size:1.35rem;margin:0 0 14px;color:var(--ink);letter-spacing:-.015em}
+.legal p{margin:0 0 14px}
+.legal ul{margin:0 0 14px;padding-left:22px;display:grid;gap:6px}
+.legal a,.legal .cookie-open.link{color:var(--blue-deep);font-weight:600;text-underline-offset:3px}
+.legal .cookie-open.link{background:none;border:0;padding:0;font:inherit;font-weight:600;text-decoration:underline;cursor:pointer}
+.legal-box{background:#fff;border:1.5px solid var(--blue-line);border-left:4px solid var(--blue-deep);border-radius:4px;padding:14px 18px;font-size:.92rem;color:#3A3F3A}
+.legal-table{overflow-x:auto;margin:0 0 16px;border:1.5px solid var(--blue-line);border-radius:6px;background:#fff}
+.legal table{width:100%;border-collapse:collapse;font-size:.9rem;min-width:560px}
+.legal th,.legal td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid #EEE7D8}
+.legal th{background:#F0EBDF;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+.legal tr:last-child td{border-bottom:0}
+.legal code{font-size:.82rem;background:#F0EBDF;padding:1px 5px;border-radius:3px}
+.contact-privacy{font-size:.88rem}
+@media (max-width:900px){.legal-grid{grid-template-columns:minmax(0,1fr);gap:28px}.legal-toc{position:static}.legal-sec{padding:48px 0 64px}}

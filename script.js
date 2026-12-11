@@ -3,17 +3,79 @@
 var WHATSAPP_NUMBER = "5493834464529";
 
 // Píxel de Meta (dataset "Mauricio Marzese"). Para cambiarlo, reemplazá el número.
+// Solo se carga si la persona acepta las cookies de publicidad.
 var META_PIXEL_ID = "1110218368419584";
-(function (f, b, e, v, n, t, s) {
-  if (!META_PIXEL_ID || f.fbq) return;
-  n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
-  if (!f._fbq) f._fbq = n;
-  n.push = n; n.loaded = true; n.version = '2.0'; n.queue = [];
-  t = b.createElement(e); t.async = true; t.src = v;
-  s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
-  fbq('init', META_PIXEL_ID);
-  fbq('track', 'PageView');
-})(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+function mmLoadPixel() {
+  (function (f, b, e, v, n, t, s) {
+    if (!META_PIXEL_ID || f.fbq) return;
+    n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+    if (!f._fbq) f._fbq = n;
+    n.push = n; n.loaded = true; n.version = '2.0'; n.queue = [];
+    t = b.createElement(e); t.async = true; t.src = v;
+    s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
+    fbq('init', META_PIXEL_ID);
+    fbq('track', 'PageView');
+  })(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+}
+
+// Aviso de cookies: guarda la elección 12 meses y actualiza Google y Meta.
+(function () {
+  var KEY = 'mm_consent', MAX = 365 * 24 * 3600 * 1000;
+  function read() {
+    try { var c = JSON.parse(localStorage.getItem(KEY) || 'null'); if (c && c.v === 1 && Date.now() - c.t < MAX) return c; } catch (e) {}
+    return null;
+  }
+  function apply(c) {
+    var a = c.a ? 'granted' : 'denied', m = c.m ? 'granted' : 'denied';
+    if (window.gtag) gtag('consent', 'update', { analytics_storage: a, ad_storage: m, ad_user_data: m, ad_personalization: m });
+    if (c.m) mmLoadPixel();
+  }
+  function save(a, m) {
+    var c = { v: 1, a: !!a, m: !!m, t: Date.now() };
+    try { localStorage.setItem(KEY, JSON.stringify(c)); } catch (e) {}
+    apply(c); close();
+    if (window.dataLayer) dataLayer.push({ event: 'consent_update', analytics: c.a, marketing: c.m });
+  }
+  var box;
+  function close() { if (box) { box.classList.remove('show'); setTimeout(function () { if (box) { box.remove(); box = null; } }, 250); } }
+  function open(detail) {
+    if (box) box.remove();
+    var c = read() || { a: false, m: false };
+    box = document.createElement('div');
+    box.className = 'cookie-box';
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-live', 'polite');
+    box.setAttribute('aria-label', 'Aviso de cookies');
+    box.innerHTML =
+      '<p class="cookie-t">Usamos cookies</p>' +
+      '<p class="cookie-d">Usamos cookies propias y de terceros para medir las visitas y mostrar nuestros anuncios. Podés aceptarlas, rechazarlas o elegir cuáles usar. Más información en la <a href="/politica-de-cookies/">política de cookies</a>.</p>' +
+      '<div class="cookie-opts"' + (detail ? '' : ' hidden') + '>' +
+        '<label><input type="checkbox" checked disabled><span><b>Necesarias</b>Recuerdan tu elección. Siempre activas.</span></label>' +
+        '<label><input type="checkbox" id="ckA"' + (c.a ? ' checked' : '') + '><span><b>Análisis</b>Google Analytics, para saber qué páginas se usan.</span></label>' +
+        '<label><input type="checkbox" id="ckM"' + (c.m ? ' checked' : '') + '><span><b>Publicidad</b>Píxel de Meta, para medir y mostrar nuestros anuncios.</span></label>' +
+      '</div>' +
+      '<div class="cookie-btns">' +
+        '<button type="button" class="ck-b ck-cfg">' + (detail ? 'Guardar elección' : 'Configurar') + '</button>' +
+        '<button type="button" class="ck-b ck-no">Rechazar</button>' +
+        '<button type="button" class="ck-b ck-yes">Aceptar todas</button>' +
+      '</div>';
+    document.body.appendChild(box);
+    requestAnimationFrame(function () { box.classList.add('show'); });
+    var opts = box.querySelector('.cookie-opts'), cfg = box.querySelector('.ck-cfg');
+    cfg.addEventListener('click', function () {
+      if (opts.hidden) { opts.hidden = false; cfg.textContent = 'Guardar elección'; return; }
+      save(box.querySelector('#ckA').checked, box.querySelector('#ckM').checked);
+    });
+    box.querySelector('.ck-no').addEventListener('click', function () { save(false, false); });
+    box.querySelector('.ck-yes').addEventListener('click', function () { save(true, true); });
+  }
+  var saved = read();
+  if (saved) apply(saved); else open(false);
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.cookie-open');
+    if (b) { e.preventDefault(); open(true); }
+  });
+})();
 
 (function () {
   // Botones de WhatsApp

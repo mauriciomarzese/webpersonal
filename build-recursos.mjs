@@ -89,6 +89,8 @@ async function main() {
   const layout = ({ url, title, desc, body, index = true, extraScript = '' }) => `<!DOCTYPE html>
 <html lang="es-AR">
 <head>
+<!-- Consentimiento de cookies (antes de Google) -->
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});try{var mmC=JSON.parse(localStorage.getItem('mm_consent')||'null');if(mmC&&mmC.v===1){var mmA=mmC.a?'granted':'denied',mmM=mmC.m?'granted':'denied';gtag('consent','update',{analytics_storage:mmA,ad_storage:mmM,ad_user_data:mmM,ad_personalization:mmM});}}catch(e){}</script>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-57M53XH4');</script>
 <!-- End Google Tag Manager -->
