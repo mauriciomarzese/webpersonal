@@ -28,7 +28,7 @@ jobs:
         run: |
           mkdir dist
           rsync -a --exclude='.git' --exclude='.github' --exclude='dist' --exclude='node_modules' \
-            --exclude='worker.js' --exclude='wrangler.jsonc' --exclude='build-*.mjs' \
+            --exclude='worker.js' --exclude='wrangler.jsonc' --exclude='build-*.mjs' --exclude='indexnow.mjs' --exclude='.indexnow-state.json' \
             --exclude='api/config.php' --exclude='IMG_3581.jpeg' ./ dist/
       - name: Subir a Hostinger
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
@@ -41,3 +41,19 @@ jobs:
           server-dir: ${{ secrets.HOSTINGER_FTP_DIR || '/public_html/' }}
           exclude: |
             **/api/config.php
+      - name: Recuperar estado de IndexNow
+        uses: actions/cache/restore@v4
+        with:
+          path: .indexnow-state.json
+          key: indexnow-${{ github.run_id }}
+          restore-keys: indexnow-
+      - name: Avisar cambios a buscadores (IndexNow)
+        run: node indexnow.mjs
+        continue-on-error: true
+        env:
+          SITE_URL: ${{ vars.SITE_URL || 'https://marzesemedia.com' }}
+      - name: Guardar estado de IndexNow
+        uses: actions/cache/save@v4
+        with:
+          path: .indexnow-state.json
+          key: indexnow-${{ github.run_id }}
