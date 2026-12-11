@@ -196,7 +196,7 @@ function cta() {
   return `<section class="final s-white">
   <div class="wrap">
     <h2>¿Hablamos de tu <span class="hl">negocio</span>?</h2>
-    <p>Contame qué querés lograr y te digo cómo seguimos.</p>
+    <p>Contanos qué querés lograr y te decimos cómo seguimos.</p>
     <a class="btn main wa" data-msg="Hola Mauricio, leí tu blog y quiero que charlemos sobre mi negocio."><svg viewBox="0 0 24 24" aria-hidden="true"><use href="${WA}"/></svg>Quiero que charlemos</a>
   </div>
 </section>`;
