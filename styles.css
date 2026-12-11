@@ -880,7 +880,7 @@ h1.pill{font-size:.78rem;line-height:1.3;letter-spacing:.08em;font-weight:700;te
 
 /* Footer */
 footer{padding:0;font-size:.95rem;background:#0E110F}
-footer .wrap.foot{display:grid;grid-template-columns:1.7fr 1fr 1fr 1.3fr;gap:48px;align-items:start;justify-content:initial;padding:80px 0 56px;flex-direction:initial;text-align:left}
+footer .wrap.foot{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:48px;align-items:start;justify-content:initial;padding:80px 0 56px;flex-direction:initial;text-align:left}
 footer .foot-brand .brand{font-size:1.7rem;margin:0}
 footer .foot-brand p{margin:16px 0 24px;max-width:28em;color:#A9B1AA;line-height:1.65}
 footer h4{margin:4px 0 18px;font-size:.76rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--green)}
@@ -892,6 +892,6 @@ footer .foot .btn.green{color:var(--ink)}
 footer .wrap.foot-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:24px 0 calc(24px + env(safe-area-inset-bottom,0px));border-top:1px solid rgba(255,255,255,.09);color:#7F877F;font-size:.85rem;flex-direction:row;text-align:left}
 @media (max-width:900px){
   footer .wrap.foot{grid-template-columns:1fr 1fr;gap:36px 24px;padding:56px 0 40px}
-  footer .foot-brand,footer .foot-col:last-child{grid-column:1/-1}
+  footer .foot-col:last-child{grid-column:1/-1}
   footer .wrap.foot-bottom{padding-right:72px}
 }

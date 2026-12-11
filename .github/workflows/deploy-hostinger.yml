@@ -30,6 +30,9 @@ jobs:
           rsync -a --exclude='.git' --exclude='.github' --exclude='dist' --exclude='node_modules' \
             --exclude='worker.js' --exclude='wrangler.jsonc' --exclude='build-*.mjs' --exclude='indexnow.mjs' --exclude='.indexnow-state.json' \
             --exclude='api/config.php' --exclude='IMG_3581.jpeg' ./ dist/
+          # Cada deploy cambia la versión de estilos y script para que nadie vea la vieja en caché.
+          V=$(git rev-parse --short HEAD)
+          find dist -name '*.html' -exec sed -i "s#href=\"/styles.css\"#href=\"/styles.css?v=$V\"#; s#src=\"/script.js\"#src=\"/script.js?v=$V\"#" {} +
       - name: Subir a Hostinger
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
