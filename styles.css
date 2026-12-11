@@ -830,7 +830,10 @@ footer{border-top:1px solid rgba(200,100,59,.35)}
 /* Portada: H1 como etiqueta y título comercial */
 .hero-title{font-size:clamp(2.1rem,6.4vw,4rem);margin:0}
 h1.pill{font-size:.78rem;line-height:1.3;letter-spacing:.08em;font-weight:700;text-transform:uppercase}
-.sys-go{display:inline-block;margin-top:12px}
+.sys-cta{display:flex;flex-direction:column;align-items:center;gap:14px;flex:none}
+.sys-go{color:#C9D1CB;font-weight:600;font-size:.92rem;text-decoration:none;border-bottom:1px solid rgba(201,209,203,.4);padding-bottom:2px;transition:color .2s,border-color .2s}
+.sys-go:hover{color:var(--green);border-color:var(--green)}
+@media (max-width:760px){.sys-cta{width:100%}.sys-cta .btn{width:100%}}
 
 /* Páginas de servicio, casos, nosotros y contacto */
 .pg-hero{padding:64px 0 96px}
@@ -894,4 +897,30 @@ footer .wrap.foot-bottom{display:flex;justify-content:space-between;align-items:
   footer .wrap.foot{grid-template-columns:1fr 1fr;gap:36px 24px;padding:56px 0 40px}
   footer .foot-col:last-child{grid-column:1/-1}
   footer .wrap.foot-bottom{padding-right:72px}
+}
+
+/* Submenú de servicios */
+.has-sub{position:relative}
+.sub-toggle{display:inline-flex;align-items:center;gap:8px;background:none;border:0;padding:0;cursor:pointer;color:#fff;font:inherit;font-weight:600;font-size:.88rem;letter-spacing:.06em;text-transform:uppercase;opacity:.92;white-space:nowrap}
+.sub-toggle::after{content:"";width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s ease}
+.has-sub.open .sub-toggle::after{transform:translateY(1px) rotate(-135deg)}
+.sub-toggle:hover{opacity:1}
+.sub{list-style:none;margin:0;padding:10px;position:absolute;top:calc(100% + 18px);left:50%;min-width:250px;background:#151916;border:1px solid rgba(255,255,255,.12);border-radius:6px;box-shadow:0 24px 50px -20px rgba(0,0,0,.6);opacity:0;visibility:hidden;transform:translate(-50%,-6px);transition:opacity .2s ease,transform .2s ease,visibility 0s linear .2s;z-index:60}
+.sub::before{content:"";position:absolute;left:0;right:0;top:-18px;height:18px}
+.has-sub.open .sub{opacity:1;visibility:visible;transform:translate(-50%,0);transition-delay:0s}
+@media (hover:hover) and (min-width:1101px){.has-sub:hover .sub,.has-sub:focus-within .sub{opacity:1;visibility:visible;transform:translate(-50%,0);transition-delay:0s}}
+.links .sub a{display:block;padding:10px 14px;border-radius:4px;font-size:.9rem;letter-spacing:0;text-transform:none;font-weight:600;opacity:1}
+.links .sub a:hover{background:rgba(183,227,138,.12);color:var(--green);text-decoration:none}
+.links .sub .sub-all{margin-top:6px;padding-top:6px;border-top:1px solid rgba(255,255,255,.1)}
+.links .sub .sub-all a{color:var(--green)}
+@media (max-width:1100px){
+  .sub-toggle{display:flex;width:100%;justify-content:space-between;min-height:54px;font-size:.95rem;opacity:1}
+  .sub-toggle::after{width:8px;height:8px;margin-right:4px}
+  .sub{position:static;transform:none;min-width:0;padding:0 0 10px 12px;background:none;border:0;box-shadow:none;display:none;opacity:1;visibility:visible;transition:none}
+  .sub::before{display:none}
+  .has-sub.open .sub{display:block;transform:none}
+  .links .sub li{border-top:0}
+  .links .sub a{min-height:44px;display:flex;padding:0 4px;font-size:.92rem;opacity:.85}
+  .links .sub a::after{display:none}
+  .links .sub .sub-all{border-top:0;margin:0;padding:0}
 }

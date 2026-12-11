@@ -55,6 +55,17 @@ var META_PIXEL_ID = "1110218368419584";
   sync();
 })();
 
+// Submenú de servicios
+(function () {
+  document.querySelectorAll('.has-sub').forEach(function (li) {
+    var b = li.querySelector('.sub-toggle');
+    function set(open) { li.classList.toggle('open', open); b.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+    b.addEventListener('click', function (e) { e.stopPropagation(); set(!li.classList.contains('open')); });
+    document.addEventListener('click', function (e) { if (!li.contains(e.target)) set(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+  });
+})();
+
 // Carrusel con puntos
 (function () {
   var track = document.getElementById('track');
