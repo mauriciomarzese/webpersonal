@@ -1004,3 +1004,13 @@ footer .foot-legal a:hover,.foot-legal .cookie-open:hover{color:#fff}
   .case-svc{grid-template-columns:1fr}
   .case-ficha div{grid-template-columns:100px 1fr}
 }
+
+/* Reseñas de Google */
+.greviews{margin-top:56px}
+.greviews .tgrid{margin-top:24px}
+.gbadge{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;color:#fff;font-weight:600}
+.gbadge b{font-size:2rem;font-weight:800;line-height:1}
+.gbadge .stars{margin:0}
+.tbar svg.gico path{fill:var(--green);stroke:none}
+.gmore{text-align:center;margin-top:26px}
+.gmore .go{color:#fff}
