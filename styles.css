@@ -601,7 +601,7 @@ footer{border-top:1px solid rgba(200,100,59,.35)}
 .btn.ghost{background:transparent;color:#F7F3EA;border-color:rgba(247,243,234,.45)}
 .btn.ghost:hover{border-color:var(--green);color:var(--green)}
 .hero .actions{display:flex;gap:12px;flex-wrap:wrap}
-.prob,.pasos3,.fit,.casos,.serv{padding:88px 0}
+.prob,.pasos3,section.fit,.casos,.serv{padding:88px 0}
 .prob{background:#F7F3EA}
 .serv.s-white{background:#F0EBDF}
 .pasos3.s-white{background:#F7F3EA}
@@ -650,7 +650,7 @@ footer{border-top:1px solid rgba(200,100,59,.35)}
 .fsteps li::before{content:counter(f) ". ";font-weight:800;color:var(--terra-ink)}
 .fnote{margin:14px auto 0!important;font-size:.9rem!important}
 @media (max-width:900px){
-  .prob,.pasos3,.fit,.casos,.serv{padding:60px 0}
+  .prob,.pasos3,section.fit,.casos,.serv{padding:60px 0}
   .svc4,.fitgrid,.st3,.cgrid{grid-template-columns:1fr}
   .hero .actions .btn{width:100%}
 }
@@ -716,6 +716,8 @@ footer{border-top:1px solid rgba(200,100,59,.35)}
 .plan li::before{content:"✓";position:absolute;left:0;color:var(--blue-deep);font-weight:800}
 .plan li.off{color:#98A09A;text-decoration:line-through}
 .plan li.off::before{content:"–";color:#98A09A}
+.plan .inc li{padding-left:0}
+.plan .inc li::before{content:none}
 .btn.ghost-d{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
 .plans-note{text-align:center;color:var(--muted-ink);margin:22px 0 0}
 .plans-sec .center-head{text-align:center}
