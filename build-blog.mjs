@@ -337,7 +337,7 @@ ${cta()}`;
 const cards = posts
   .map(
     (x) => `<a class="bcard" href="/blog/${x.slug}/">
-      ${x.portada ? `<img src="${x.portada}" alt="" loading="lazy" width="1000" height="560">` : '<div class="noimg" aria-hidden="true"></div>'}
+      ${x.portada ? `<img src="${x.portada}" alt="${esc(x.title)}" loading="lazy" width="1000" height="560">` : '<div class="noimg" aria-hidden="true"></div>'}
       <div class="bbody">
         ${x.categoria ? `<span class="bcat">${esc(x.categoria)}</span>` : ''}
         <h2>${esc(x.title)}</h2>
@@ -387,6 +387,29 @@ for (const f of ['index.html', 'diseno-web/index.html', 'consultoria/index.html'
   if (t.includes('href="/blog/"')) continue;
   t = t.replace('</nav>\n  </div>\n</footer>', '<a href="/blog/">Blog</a></nav>\n  </div>\n</footer>');
   await fs.writeFile(fp, t);
+}
+
+/* portada: los 3 artículos más recientes entre <!--BLOG:INI--> y <!--BLOG:FIN--> */
+{
+  const fp = path.join(ROOT, 'index.html');
+  const t = await fs.readFile(fp, 'utf8');
+  const ultimos = posts
+    .slice(0, 3)
+    .map(
+      (x) => `<a class="hx-post" href="/blog/${x.slug}/">
+      ${x.portada ? `<img src="${x.portada}" alt="${esc(x.title)}" loading="lazy" width="1000" height="560">` : '<div class="noimg" aria-hidden="true"></div>'}
+      <div class="bbody">
+        ${x.categoria ? `<span class="bcat">${esc(x.categoria)}</span>` : ''}
+        <h3>${esc(x.title)}</h3>
+        ${x.desc ? `<p>${esc(x.desc)}</p>` : ''}
+        <span class="bdate">${fechaLarga(x.fecha)} · ${x.minutos} min</span>
+      </div>
+    </a>`
+    )
+    .join('\n');
+  const nuevo = t.replace(/<!--BLOG:INI-->[\s\S]*?<!--BLOG:FIN-->/, () => `<!--BLOG:INI-->\n${ultimos}\n<!--BLOG:FIN-->`);
+  if (nuevo === t && !t.includes('<!--BLOG:INI-->')) console.warn('[blog] La portada no tiene las marcas BLOG:INI/FIN: no se actualizan los últimos artículos.');
+  else await fs.writeFile(fp, nuevo);
 }
 
 /* sitemap */
