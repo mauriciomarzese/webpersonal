@@ -89,6 +89,31 @@ function mmLoadPixel() {
   });
 })();
 
+// Conversiones: "Lead" al enviar el formulario y "Contact" al tocar WhatsApp o el mail.
+// Meta solo recibe el evento si la persona aceptó las cookies de publicidad (si no, el píxel no está cargado).
+// Google Analytics respeta el modo de consentimiento.
+function mmTrack(metaEvent, gaEvent, params) {
+  try { if (window.fbq) fbq('track', metaEvent, params || {}); } catch (e) {}
+  try { if (window.gtag) gtag('event', gaEvent, params || {}); } catch (e) {}
+}
+(function () {
+  // Formulario de contacto enviado bien: /contacto/?ok=1
+  var q = new URLSearchParams(location.search);
+  if (/^\/contacto\/?$/.test(location.pathname) && q.get('ok')) {
+    mmTrack('Lead', 'generate_lead', { method: 'formulario' });
+    // Saca el ?ok de la dirección para que recargar no cuente otra consulta
+    if (history.replaceState) history.replaceState(null, '', location.pathname + location.hash);
+  }
+  // Clics en WhatsApp o mail (en cualquier página)
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    var h = a.getAttribute('href') || '';
+    if (/wa\.me|api\.whatsapp\.com/.test(h)) mmTrack('Contact', 'whatsapp_click', { method: 'whatsapp' });
+    else if (/^mailto:/i.test(h)) mmTrack('Contact', 'mail_click', { method: 'mail' });
+  });
+})();
+
 // Menú acordeón (celular y tablet)
 (function () {
   var toggle = document.getElementById('menuToggle');
