@@ -42,6 +42,7 @@ jobs:
           protocol: ${{ vars.HOSTINGER_FTP_PROTOCOL || 'ftps' }}
           local-dir: ./dist/
           server-dir: ${{ secrets.HOSTINGER_FTP_DIR || '/public_html/' }}
+          timeout: 600000
           exclude: |
             **/api/config.php
       - name: Recuperar estado de IndexNow
