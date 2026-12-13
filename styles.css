@@ -1237,3 +1237,11 @@ footer .foot-legal a:hover,.foot-legal .cookie-open:hover{color:#fff}
 #mas-videos .vgrid.v3{max-width:880px}
 #mas-videos .vgrid.v2{grid-template-columns:repeat(2,1fr);max-width:600px}
 #mas-videos .vgrid.v1{grid-template-columns:1fr;max-width:300px}
+/* Piezas recientes: carrusel en la portada y grilla en Proyectos */
+.h26 .hx-reels-wrap{margin-top:44px}
+.h26 .hx-reels-tit{color:#fff;font-size:1.25rem;margin:0 0 16px}
+.h26 .hx-reels{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.3) transparent}
+.h26 .hx-reels .work{flex:0 0 210px;width:210px;scroll-snap-align:start;min-width:0}
+@media (max-width:560px){.h26 .hx-reels .work{flex-basis:62vw;width:62vw}}
+.casos .vtit,.pg-alt .vtit{text-align:center}
+.pg-alt .vgrid{margin-bottom:36px}
