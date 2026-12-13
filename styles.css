@@ -1232,3 +1232,8 @@ footer .foot-legal a:hover,.foot-legal .cookie-open:hover{color:#fff}
   .h26 .hx-vids .tperson span{font-size:.75rem}
   .hx-mosaic figcaption{left:5px;bottom:5px;padding:4px 6px;font-size:.68rem}
 }
+/* Más videos en casos */
+#mas-videos .vgrid{margin:32px auto 0;max-width:1100px}
+#mas-videos .vgrid.v3{max-width:880px}
+#mas-videos .vgrid.v2{grid-template-columns:repeat(2,1fr);max-width:600px}
+#mas-videos .vgrid.v1{grid-template-columns:1fr;max-width:300px}
