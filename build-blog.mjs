@@ -234,7 +234,7 @@ ${JSON.stringify(ld)}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <link rel="stylesheet" href="/blog.css">
 </head>
@@ -306,8 +306,8 @@ for (const x of posts) {
     dateModified: x.editado,
     inLanguage: 'es-AR',
     mainEntityOfPage: url,
-    author: { '@type': 'Person', name: 'Mauricio Marzese', url: SITE + '/' },
-    publisher: { '@type': 'Organization', name: 'Marzese Media', url: SITE + '/' },
+    author: { '@type': 'Person', '@id': SITE + '/#mauricio', name: 'Mauricio Marzese', url: SITE + '/nosotros/' },
+    publisher: { '@type': 'Organization', '@id': SITE + '/#business', name: 'Marzese Media', url: SITE + '/', logo: { '@type': 'ImageObject', url: SITE + '/img/logo.png' } },
     ...(x.portada ? { image: SITE + x.portada } : {}),
   };
   const body = `<section class="s-blue post-head">

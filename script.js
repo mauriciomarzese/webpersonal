@@ -111,6 +111,9 @@ function mmTrack(metaEvent, gaEvent, params) {
     var h = a.getAttribute('href') || '';
     if (/wa\.me|api\.whatsapp\.com/.test(h)) mmTrack('Contact', 'whatsapp_click', { method: 'whatsapp' });
     else if (/^mailto:/i.test(h)) mmTrack('Contact', 'mail_click', { method: 'mail' });
+    // Solo en Google Analytics (no son contactos todavía): botón hacia Contacto y clics en proyectos
+    else if (window.gtag && /^\/contacto\/?(#.*)?$/.test(h)) { try { gtag('event', 'contact_button_click', { link_url: h, page: location.pathname }); } catch (x) {} }
+    else if (window.gtag && /^\/casos-de-exito\/[^\/]+\/$/.test(h)) { try { gtag('event', 'select_content', { content_type: 'proyecto', item_id: h.split('/')[2] }); } catch (x) {} }
   });
 })();
 

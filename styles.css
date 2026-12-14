@@ -1373,3 +1373,14 @@ footer .foot-brand{display:flex;align-items:baseline;gap:24px;flex-wrap:wrap;pad
 footer .foot-brand p{margin:0;color:#A9B1AA;font-size:.92rem}
 footer .foot-brand + .wrap.foot{padding-top:36px}
 footer .foot-brand,footer .foot-brand p{text-align:left;justify-content:flex-start}
+/* Relacionados (servicios y casos) */
+.rel-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;max-width:1040px;margin:8px auto 0}
+.rel-col h3{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:#C8643B;margin:0 0 12px}
+.rel-col ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line,#E3DCCB)}
+.rel-col li{border-bottom:1px solid var(--line,#E3DCCB)}
+.rel-col a{display:block;padding:12px 0;color:var(--ink);text-decoration:none;font-weight:600;line-height:1.4;transition:color .25s ease,padding .25s ease}
+.rel-col a:hover{color:#3E7A2C;padding-left:6px}
+@media (max-width:820px){.rel-grid{grid-template-columns:1fr;gap:26px}}
+/* Accesibilidad: terracota más oscura para texto chico sobre fondo claro (contraste AA) y foco visible */
+.hx-slist .hx-n,.rel-col h3{color:#A9502C}
+.h26 a:focus-visible,.rel-col a:focus-visible,.hx-slist a:focus-visible,.hx-ep:focus-visible{outline:2px solid #C8643B;outline-offset:4px;border-radius:2px}
