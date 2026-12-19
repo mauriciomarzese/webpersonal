@@ -82,22 +82,22 @@
   </div>
   <form class="kform" method="post" action="/api/contacto">
     <p class="kmsg ok" hidden>¡Gracias! Recibimos tu consulta y te respondemos a la brevedad. Si es urgente, <a href="https://wa.me/5493834464529" target="_blank" rel="noopener">escribinos por WhatsApp</a>.</p>
-    <p class="kmsg e1" hidden>Revisá los campos marcados con * (nombre, un mail válido, tu mensaje y la casilla de aceptación).</p>
-    <p class="kmsg e3" hidden>Revisá el WhatsApp: escribí el número completo con código de área (por ejemplo, 383 400-0000), o dejalo vacío.</p>
+    <p class="kmsg e1" hidden>Completá todos los campos: nombre, un mail válido, WhatsApp, marca o empresa, el servicio, tu mensaje y la casilla de aceptación.</p>
+    <p class="kmsg e3" hidden>Revisá el WhatsApp: escribí el número completo con código de área (por ejemplo, 383 400-0000).</p>
 <p class="kmsg e2" hidden>No pudimos enviar tu consulta en este momento. Probá de nuevo en un rato o <a href="https://wa.me/5493834464529" target="_blank" rel="noopener">escribinos por WhatsApp</a>.</p>
     <div class="krow">
       <label>Nombre completo <b>*</b><input type="text" name="nombre" required minlength="2" maxlength="80" autocomplete="name"></label>
       <label>Email <b>*</b><input type="email" name="correo" required maxlength="120" autocomplete="email"></label>
     </div>
     <div class="krow">
-      <label>WhatsApp<input type="tel" name="whatsapp" maxlength="30" autocomplete="tel" placeholder="Ej: 383 400-0000" pattern="[^0-9]*([0-9][^0-9]*){8,}" title="Escribí el número completo con código de área (al menos 8 números)"></label>
-      <label>Marca o empresa<input type="text" name="empresa" maxlength="100" autocomplete="organization"></label>
+      <label>WhatsApp <b>*</b><input type="tel" name="whatsapp" required maxlength="30" autocomplete="tel" placeholder="Ej: 383 400-0000" pattern="[^0-9]*([0-9][^0-9]*){8,}" title="Escribí el número completo con código de área (al menos 8 números)"></label>
+      <label>Marca o empresa <b>*</b><input type="text" name="empresa" required minlength="2" maxlength="100" autocomplete="organization"></label>
     </div>
-    <label>Servicio de interés<select name="servicio"><option value="" disabled selected>Elegí una opción</option><option>Creación de contenido</option><option>Meta Ads</option><option>Diseño web</option><option>Marketing digital integral</option><option>Consultoría o mentoría</option><option>No sé todavía</option></select></label>
+    <label>Servicio de interés <b>*</b><select name="servicio" required><option value="" disabled selected>Elegí una opción</option><option>Creación de contenido</option><option>Meta Ads</option><option>Diseño web</option><option>Marketing digital integral</option><option>Consultoría o mentoría</option><option>No sé todavía</option></select></label>
     <label>Contanos qué necesitás <b>*</b><textarea name="mensaje" rows="5" required minlength="5" maxlength="1800" placeholder="A qué se dedica tu negocio y qué querés lograr"></textarea></label>
     <label class="khp" aria-hidden="true">No completar<input type="text" name="web" tabindex="-1" autocomplete="off"></label>
     <label class="kcheck"><input type="checkbox" name="ok" value="1" required><span>Acepto que Marzese Media me contacte para responder mi consulta, según la <a href="/politica-de-privacidad/">política de privacidad</a>. <b>*</b></span></label>
-    <div class="kfoot"><button class="btn main" type="submit">Enviar consulta</button><small><b>*</b> Campos obligatorios</small></div>
+    <div class="kfoot"><button class="btn main" type="submit">Enviar consulta</button><small>Todos los campos son obligatorios</small></div>
   </form>
 </div>
 <script>(function(){var q=new URLSearchParams(location.search),f=document.querySelector('.kform');if(q.get('ok')){f.querySelector('.kmsg.ok').hidden=false;}else if(q.get('e')){var m=f.querySelector('.kmsg.e'+(/^[23]$/.test(q.get('e'))?q.get('e'):'1'));if(m)m.hidden=false;}var sv=q.get('servicio');if(sv){[].forEach.call(f.servicio.options,function(o){if(o.text===sv)o.selected=true;});}f.addEventListener('submit',function(){var b=f.querySelector('button');b.disabled=true;b.textContent='Enviando…';});})();</script>
