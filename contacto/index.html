@@ -83,13 +83,14 @@
   <form class="kform" method="post" action="/api/contacto">
     <p class="kmsg ok" hidden>¡Gracias! Recibimos tu consulta y te respondemos a la brevedad. Si es urgente, <a href="https://wa.me/5493834464529" target="_blank" rel="noopener">escribinos por WhatsApp</a>.</p>
     <p class="kmsg e1" hidden>Revisá los campos marcados con * (nombre, un mail válido, tu mensaje y la casilla de aceptación).</p>
-    <p class="kmsg e2" hidden>No pudimos enviar tu consulta en este momento. Probá de nuevo en un rato o <a href="https://wa.me/5493834464529" target="_blank" rel="noopener">escribinos por WhatsApp</a>.</p>
+    <p class="kmsg e3" hidden>Revisá el WhatsApp: escribí el número completo con código de área (por ejemplo, 383 400-0000), o dejalo vacío.</p>
+<p class="kmsg e2" hidden>No pudimos enviar tu consulta en este momento. Probá de nuevo en un rato o <a href="https://wa.me/5493834464529" target="_blank" rel="noopener">escribinos por WhatsApp</a>.</p>
     <div class="krow">
       <label>Nombre completo <b>*</b><input type="text" name="nombre" required minlength="2" maxlength="80" autocomplete="name"></label>
       <label>Email <b>*</b><input type="email" name="correo" required maxlength="120" autocomplete="email"></label>
     </div>
     <div class="krow">
-      <label>WhatsApp<input type="tel" name="whatsapp" maxlength="30" autocomplete="tel" placeholder="Ej: 383 400-0000"></label>
+      <label>WhatsApp<input type="tel" name="whatsapp" maxlength="30" autocomplete="tel" placeholder="Ej: 383 400-0000" pattern="[^0-9]*([0-9][^0-9]*){8,}" title="Escribí el número completo con código de área (al menos 8 números)"></label>
       <label>Marca o empresa<input type="text" name="empresa" maxlength="100" autocomplete="organization"></label>
     </div>
     <label>Servicio de interés<select name="servicio"><option value="" disabled selected>Elegí una opción</option><option>Creación de contenido</option><option>Meta Ads</option><option>Diseño web</option><option>Marketing digital integral</option><option>Consultoría o mentoría</option><option>No sé todavía</option></select></label>
@@ -99,7 +100,7 @@
     <div class="kfoot"><button class="btn main" type="submit">Enviar consulta</button><small><b>*</b> Campos obligatorios</small></div>
   </form>
 </div>
-<script>(function(){var q=new URLSearchParams(location.search),f=document.querySelector('.kform');if(q.get('ok')){f.querySelector('.kmsg.ok').hidden=false;}else if(q.get('e')){var m=f.querySelector('.kmsg.e'+(q.get('e')==='2'?'2':'1'));if(m)m.hidden=false;}var sv=q.get('servicio');if(sv){[].forEach.call(f.servicio.options,function(o){if(o.text===sv)o.selected=true;});}f.addEventListener('submit',function(){var b=f.querySelector('button');b.disabled=true;b.textContent='Enviando…';});})();</script>
+<script>(function(){var q=new URLSearchParams(location.search),f=document.querySelector('.kform');if(q.get('ok')){f.querySelector('.kmsg.ok').hidden=false;}else if(q.get('e')){var m=f.querySelector('.kmsg.e'+(/^[23]$/.test(q.get('e'))?q.get('e'):'1'));if(m)m.hidden=false;}var sv=q.get('servicio');if(sv){[].forEach.call(f.servicio.options,function(o){if(o.text===sv)o.selected=true;});}f.addEventListener('submit',function(){var b=f.querySelector('button');b.disabled=true;b.textContent='Enviando…';});})();</script>
   </div>
 </section>
 <section class="s-white pg-alt pg-sec" id="preguntas">

@@ -21,6 +21,11 @@ $empresa  = limpiar($_POST['empresa'] ?? '', 100);
 $servicio = limpiar($_POST['servicio'] ?? '', 60);
 $mensaje  = mb_substr(trim(preg_replace('/[\x00-\x09\x0b-\x1f]/', ' ', (string)($_POST['mensaje'] ?? ''))), 0, 1800);
 if (!in_array($servicio, $servicios, true)) $servicio = 'No sé todavía';
+
+// Robots: un nombre con links (http, www., .com) se ignora sin avisar.
+if (preg_match('/https?:|www\.|\.com/i', $nombre)) $volver('ok=1');
+// WhatsApp (opcional): si lo completan, necesita al menos 8 dígitos (número con código de área).
+if ($whatsapp !== '' && strlen(preg_replace('/\D/', '', $whatsapp)) < 8) $volver('e=3');
 if ($whatsapp !== '' && !preg_match('/^[0-9 +()\-]{6,30}$/', $whatsapp)) $whatsapp = '';
 
 if (mb_strlen($nombre) < 2 || !preg_match('/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/', $correo)
