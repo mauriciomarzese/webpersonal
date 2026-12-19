@@ -18,6 +18,8 @@ if (!limitar('ip:' . ($_SERVER['REMOTE_ADDR'] ?? ''), 5, 3600) || !limitar('tota
 $nombre = limpiar($_POST['nombre'] ?? '', 80);
 $correo = strtolower(limpiar($_POST['correo'] ?? '', 120));
 $titulo = limpiar($_POST['t'] ?? '', 120) ?: $slug;
+// Robots: un nombre con links (http, www., .com) se ignora sin avisar.
+if (preg_match('/https?:|www\.|\.com/i', $nombre)) volver_a("/recursos/gracias/?r=$slug");
 if ($slug === '' || mb_strlen($nombre) < 2 || !preg_match('/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/', $correo) || ($_POST['ok'] ?? '') !== '1') $volver(1);
 
 $db = cfg()['contactos_db'] ?? '5047ac4e9e0840188c3e42ace5026d74';
