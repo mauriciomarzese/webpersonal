@@ -2,6 +2,30 @@
 // Formato Argentina celular: 549 + código de área + número. Ej.: "5493834464529"
 var WHATSAPP_NUMBER = "5493834464529";
 
+// Cloudflare Turnstile (verificación anti robots en los formularios). Clave PÚBLICA del sitio.
+// Vacía = sin verificación. La clave SECRETA va solo en api/config.php del servidor.
+var TURNSTILE_SITEKEY = "";
+(function () {
+  if (!TURNSTILE_SITEKEY) return;
+  var forms = document.querySelectorAll('form[action^="/api/"]');
+  if (!forms.length) return;
+  forms.forEach(function (f) {
+    var d = document.createElement('div');
+    d.className = 'cf-turnstile';
+    d.setAttribute('data-sitekey', TURNSTILE_SITEKEY);
+    d.setAttribute('data-language', 'es');
+    d.setAttribute('data-theme', 'light');
+    d.setAttribute('data-size', 'flexible');
+    d.style.margin = '6px 0 14px';
+    var btn = f.querySelector('button[type=submit], .kfoot');
+    f.insertBefore(d, btn ? (btn.closest('.kfoot') || btn) : null);
+  });
+  var s = document.createElement('script');
+  s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
+  s.async = true; s.defer = true;
+  document.head.appendChild(s);
+})();
+
 // Píxel de Meta (dataset "Mauricio Marzese"). Para cambiarlo, reemplazá el número.
 // Solo se carga si la persona acepta las cookies de publicidad.
 var META_PIXEL_ID = "1110218368419584";

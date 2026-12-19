@@ -191,7 +191,7 @@ ${extraScript}
   var f = document.getElementById('rform'); if (!f) return;
   var m = document.getElementById('rmsg');
   var e = new URLSearchParams(location.search).get('e');
-  if (e) { m.textContent = e === '2' ? 'No pudimos registrar tu pedido. Probá de nuevo en unos minutos.' : 'Revisá tu nombre y tu correo e intentá de nuevo.'; m.hidden = false; }
+  if (e) { m.textContent = e === '3' ? 'No pudimos verificar que no sos un robot. Recargá la página y probá de nuevo.' : e === '2' ? 'No pudimos registrar tu pedido. Probá de nuevo en unos minutos.' : 'Revisá tu nombre y tu correo e intentá de nuevo.'; m.hidden = false; }
   f.addEventListener('submit', function () { var b = f.querySelector('button[type=submit]'); if (b) { b.disabled = true; b.textContent = 'Enviando…'; } });
 })();
 </script>`;

@@ -9,4 +9,6 @@ return [
     // Aviso por mail de las consultas de /contacto/ (para que no caiga en spam, se manda por SMTP desde la casilla):
     // 'smtp_user' => 'info@marzesemedia.com',
     // 'smtp_pass' => 'CONTRASEÑA_DE_LA_CASILLA',
+    // Cloudflare Turnstile (anti robots). Clave SECRETA del widget; la pública va en script.js:
+    // 'turnstile_secret' => 'PEGÁ_ACÁ_LA_CLAVE_SECRETA',
 ];

@@ -11,6 +11,8 @@ if (limpiar($_POST['web'] ?? '', 200) !== '') $volver('ok=1');
 // Límites: 5 envíos por hora por IP y 60 por hora en total; y solo desde este mismo sitio.
 if (!mismo_origen()) $volver('ok=1');
 if (!limitar('c-ip:' . ($_SERVER['REMOTE_ADDR'] ?? ''), 5, 3600) || !limitar('c-total', 60, 3600)) $volver('e=2');
+// Verificación de Cloudflare Turnstile (si está configurada).
+if (!turnstile_ok()) $volver('e=4');
 
 $servicios = ['Creación de contenido', 'Meta Ads', 'Diseño web', 'Marketing digital integral', 'Consultoría o mentoría', 'No sé todavía'];
 

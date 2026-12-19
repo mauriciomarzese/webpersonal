@@ -62,6 +62,27 @@ function mismo_origen(): bool {
     return $host !== '' && preg_replace('/^www\\./', '', $host) === $mio;
 }
 
+// Cloudflare Turnstile: si config.php tiene 'turnstile_secret', exige el token del widget.
+// Sin clave secreta no verifica (así el sitio sigue andando mientras se configura).
+function turnstile_ok(): bool {
+    $secret = cfg()['turnstile_secret'] ?? '';
+    if ($secret === '') return true;
+    $token = (string)($_POST['cf-turnstile-response'] ?? '');
+    if ($token === '' || strlen($token) > 2048) return false;
+    $ch = curl_init('https://challenges.cloudflare.com/turnstile/v0/siteverify');
+    curl_setopt_array($ch, [
+        CURLOPT_POST => true,
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_TIMEOUT => 10,
+        CURLOPT_POSTFIELDS => http_build_query(['secret' => $secret, 'response' => $token, 'remoteip' => $_SERVER['REMOTE_ADDR'] ?? '']),
+    ]);
+    $body = curl_exec($ch);
+    curl_close($ch);
+    $r = json_decode((string)$body, true);
+    if (!is_array($r)) { error_log('Turnstile: sin respuesta'); return false; }
+    return !empty($r['success']);
+}
+
 // Crea una página en una base de Notion. Devuelve [ok, status].
 function notion_crear(string $db, array $properties): array {
     $c = cfg();
