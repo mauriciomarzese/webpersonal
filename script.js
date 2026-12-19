@@ -4,7 +4,7 @@ var WHATSAPP_NUMBER = "5493834464529";
 
 // Cloudflare Turnstile (verificación anti robots en los formularios). Clave PÚBLICA del sitio.
 // Vacía = sin verificación. La clave SECRETA va solo en api/config.php del servidor.
-var TURNSTILE_SITEKEY = "";
+var TURNSTILE_SITEKEY = "0x4AAAAAAG3xTN-EWp9I0-8Q";
 (function () {
   if (!TURNSTILE_SITEKEY) return;
   var forms = document.querySelectorAll('form[action^="/api/"]');
