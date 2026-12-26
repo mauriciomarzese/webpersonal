@@ -1195,7 +1195,6 @@ footer .foot-legal a:hover,.foot-legal .cookie-open:hover{color:#fff}
 .h26 .hx-hero .btn.main:hover{background:transparent;color:var(--g)}
 .h26 .hx-hero .btn.main svg{fill:currentColor}
 @media (max-width:560px){
-  .h26 .hx-vids .tbar{display:none}
   .h26 .hx-vids .tperson{padding:12px;gap:10px}
   .h26 .hx-vids .tperson .avatar{display:none}
   .h26 .hx-vids .tperson strong{font-size:.88rem}
@@ -1444,3 +1443,6 @@ footer .foot-brand,footer .foot-brand p{text-align:left;justify-content:flex-sta
   .h26 .hx-rgrid .tcard{flex:0 0 82%;scroll-snap-align:start}
   .h26 .hx-rgrid{margin-top:16px}
 }
+.h26 .hx-vids .tbar{padding:12px 14px;font-size:.68rem;letter-spacing:.05em}
+.tbar svg{flex:none}
+@media (max-width:640px){.h26 .hx-vids .tcard{flex-basis:max(66%,226px)}.h26 .hx-vids .tbar{padding:12px;font-size:.66rem;letter-spacing:.03em;white-space:nowrap}}
