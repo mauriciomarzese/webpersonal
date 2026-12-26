@@ -403,7 +403,7 @@ function mmTrack(metaEvent, gaEvent, params) {
 (function () {
   var NOMBRES = {
     salud: 'Salud', construccion: 'Construcción', indumentaria: 'Indumentaria', hogar: 'Hogar', eventos: 'Eventos',
-    automotor: 'Automotor', servicios: 'Servicios', marketing: 'Marketing',
+    lubricantes: 'Lubricantes', servicios: 'Servicios', marketing: 'Marketing',
     sitios: 'Sitios web', landings: 'Landings', menus: 'Menús digitales'
   };
   var quieto = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
