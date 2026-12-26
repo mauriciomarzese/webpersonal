@@ -1422,3 +1422,25 @@ footer .foot-brand,footer .foot-brand p{text-align:left;justify-content:flex-sta
 .s-white .sreel p{color:#3A3F3A}
 .s-blue .sreel p{color:#C9D1CA}
 @media (max-width:700px){.sreel{grid-template-columns:1fr;gap:20px;margin-bottom:36px}.sreel .reel{width:100%;max-width:300px;margin:0 auto}}
+
+/* Testimonios: título y puntaje a la izquierda, 3 videos a la derecha, opiniones en fila abajo */
+.h26 .hx-testi{grid-template-columns:minmax(0,1fr) minmax(0,2.15fr);gap:44px;align-items:center}
+.h26 .hx-vids{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.h26 .hx-vids .tperson{padding:14px 16px 16px;gap:12px}
+.h26 .hx-vids .avatar{width:40px;height:40px}
+.hx-testi-txt .gbadge{justify-content:flex-start;margin-top:26px}
+.hx-testi-txt .gmore{text-align:left;margin-top:14px}
+.hx-testi-txt .gmore a{color:var(--g)}
+.h26 .hx-rgrid{grid-template-columns:minmax(0,1.05fr) minmax(0,1.05fr) minmax(0,1.5fr) minmax(0,.85fr);gap:16px;margin-top:28px}
+.h26 .hx-rgrid .tbody{padding:18px 18px 4px}
+.h26 .hx-rgrid .tbody blockquote{font-size:.93rem;line-height:1.55}
+.h26 .hx-rgrid .tperson{padding:14px 18px 18px;gap:12px}
+.h26 .hx-rgrid .avatar{width:40px;height:40px}
+@media (max-width:1000px){.h26 .hx-testi{grid-template-columns:1fr;gap:28px}.h26 .hx-rgrid{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){
+  .h26 .hx-vids,.h26 .hx-rgrid{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-16px;padding:0 16px 10px;scroll-padding-inline:16px;scrollbar-width:none}
+  .h26 .hx-vids::-webkit-scrollbar,.h26 .hx-rgrid::-webkit-scrollbar{display:none}
+  .h26 .hx-vids .tcard{flex:0 0 62%;scroll-snap-align:start}
+  .h26 .hx-rgrid .tcard{flex:0 0 82%;scroll-snap-align:start}
+  .h26 .hx-rgrid{margin-top:16px}
+}
