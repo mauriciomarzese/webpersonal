@@ -1388,16 +1388,23 @@ footer .foot-brand,footer .foot-brand p{text-align:left;justify-content:flex-sta
 /* Filtros por rubro */
 [data-rubro][hidden],[data-grupo][hidden]{display:none!important}
 .filtros{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 30px}
-.filtros button{min-height:40px;padding:8px 16px;border:1px solid rgba(21,25,22,.2);border-radius:999px;background:rgba(255,255,255,.45);color:var(--ink);font:inherit;font-size:.88rem;font-weight:600;line-height:1.2;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .35s ease,background .3s ease,border-color .3s ease,color .3s ease}
-.filtros button[aria-pressed=true]{transform:translateY(-3px);background:rgba(30,107,74,.14);border-color:var(--blue-deep);color:#14523A;box-shadow:0 10px 18px -8px rgba(30,107,74,.5)}
-.s-blue .filtros button{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.28);color:#fff}
-.s-blue .filtros button[aria-pressed=true]{background:rgba(183,227,138,.2);border-color:var(--green);color:var(--green);box-shadow:0 10px 22px -6px rgba(183,227,138,.38)}
+.filtros button{position:relative;min-height:40px;padding:8px 16px;border:1px solid rgba(21,25,22,.18);border-radius:999px;background:rgba(255,255,255,.35);color:var(--ink);font:inherit;font-size:.88rem;font-weight:600;line-height:1.2;cursor:pointer;-webkit-backdrop-filter:blur(10px) saturate(160%);backdrop-filter:blur(10px) saturate(160%);transition:transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .3s ease,background-color .3s ease,border-color .3s ease,color .3s ease}
+/* Reflejo del vidrio: brillo arriba, luz en el borde de abajo */
+.filtros button::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s ease;background:radial-gradient(120% 70% at 30% 0,rgba(255,255,255,.75),rgba(255,255,255,0) 62%),linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0) 48%,rgba(255,255,255,.22));box-shadow:inset 0 1px 1px rgba(255,255,255,.95),inset 0 -1px 2px rgba(255,255,255,.6),inset 0 0 8px rgba(255,255,255,.35)}
+.filtros button[aria-pressed=true]{background:rgba(30,107,74,.13);border-color:rgba(30,107,74,.6);color:#14523A;box-shadow:0 3px 8px -4px rgba(30,107,74,.3)}
+.filtros button[aria-pressed=true]::before{opacity:.8}
+.s-blue .filtros button{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.26);color:#fff}
+.s-blue .filtros button::before{background:radial-gradient(120% 70% at 30% 0,rgba(255,255,255,.26),rgba(255,255,255,0) 62%),linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,0) 48%,rgba(255,255,255,.07));box-shadow:inset 0 1px 1px rgba(255,255,255,.5),inset 0 -1px 2px rgba(255,255,255,.2),inset 0 0 8px rgba(255,255,255,.08)}
+.s-blue .filtros button[aria-pressed=true]{background:rgba(183,227,138,.16);border-color:rgba(183,227,138,.75);color:var(--green);box-shadow:0 3px 10px -4px rgba(0,0,0,.4)}
 @media (hover:hover){
-  .filtros button:hover{transform:translateY(-5px);background:rgba(30,107,74,.08);border-color:var(--blue-deep);box-shadow:0 16px 24px -10px rgba(21,25,22,.45)}
-  .s-blue .filtros button:hover{background:rgba(183,227,138,.12);border-color:var(--green);box-shadow:0 16px 28px -8px rgba(183,227,138,.42)}
+  .filtros button:hover{transform:translateY(-3px);background:rgba(255,255,255,.12);border-color:rgba(21,25,22,.26);box-shadow:0 5px 12px -6px rgba(21,25,22,.24)}
+  .filtros button[aria-pressed=true]:hover{background:rgba(30,107,74,.09);border-color:rgba(30,107,74,.6)}
+  .s-blue .filtros button:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.45);box-shadow:0 5px 14px -6px rgba(0,0,0,.45)}
+  .s-blue .filtros button[aria-pressed=true]:hover{background:rgba(183,227,138,.12);border-color:rgba(183,227,138,.75)}
+  .filtros button:hover::before{opacity:1}
 }
 .filtros button:active{transform:translateY(0) scale(.97);transition-duration:.1s}
-@media (prefers-reduced-motion:reduce){.filtros button,.filtros button:hover,.filtros button:active,.filtros button[aria-pressed=true]{transform:none;transition:none}}
+@media (prefers-reduced-motion:reduce){.filtros button,.filtros button:hover,.filtros button:active{transform:none;transition:none}}
 .casos .filtros,.pg-alt .filtros{justify-content:center;margin-top:26px}
 .casos .filtros+.cgrid{margin-top:0}
 .filtrado .hx-ep{grid-column:1/-1;grid-row:auto;display:grid;grid-template-columns:minmax(0,340px) minmax(0,460px);gap:28px;align-items:center}

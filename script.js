@@ -406,16 +406,21 @@ function mmTrack(metaEvent, gaEvent, params) {
     automotor: 'Automotor', servicios: 'Servicios', marketing: 'Marketing',
     sitios: 'Sitios web', landings: 'Landings', menus: 'Menús digitales'
   };
+  var quieto = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.querySelectorAll('[data-filtros]').forEach(function (bar) {
     var sec = bar.closest('section');
     var items = [].slice.call(sec.querySelectorAll('[data-rubro]'));
     var grupos = [].slice.call(sec.querySelectorAll('[data-grupo]'));
     function rubros(el) { return el.getAttribute('data-rubro').split(' '); }
-    function filtrar(k) {
+    function entrar(el) {
+      if (quieto || !el.animate) return;
+      el.animate([{ opacity: 0, transform: 'translateY(14px) scale(.985)' }, { opacity: 1, transform: 'none' }], { duration: 280, easing: 'cubic-bezier(.22,.8,.3,1)' });
+    }
+    function filtrar(k, animar) {
       items.forEach(function (el) {
         var ver = k === 'todos' || rubros(el).indexOf(k) > -1;
         el.hidden = !ver;
-        if (ver) { if (k !== 'todos') el.classList.add('in'); return; }
+        if (ver) { if (animar) { el.classList.add('in'); entrar(el); } return; }
         var v = el.querySelector('video');
         if (v) v.pause();
       });
@@ -432,7 +437,7 @@ function mmTrack(metaEvent, gaEvent, params) {
       b.type = 'button';
       b.setAttribute('data-f', k);
       b.textContent = k === 'todos' ? 'Todos' : NOMBRES[k];
-      b.addEventListener('click', function () { filtrar(k); });
+      b.addEventListener('click', function () { if (b.getAttribute('aria-pressed') !== 'true') filtrar(k, true); });
       bar.appendChild(b);
     });
     filtrar('todos');
