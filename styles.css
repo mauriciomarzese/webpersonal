@@ -1446,3 +1446,22 @@ footer .foot-brand,footer .foot-brand p{text-align:left;justify-content:flex-sta
 .h26 .hx-vids .tbar{padding:12px 14px;font-size:.68rem;letter-spacing:.05em}
 .tbar svg{flex:none}
 @media (max-width:640px){.h26 .hx-vids .tcard{flex-basis:max(66%,226px)}.h26 .hx-vids .tbar{padding:12px;font-size:.66rem;letter-spacing:.03em;white-space:nowrap}}
+/* Showreel a todo el ancho: video, texto y dos imágenes de la jornada */
+.sreel{grid-template-columns:minmax(0,300px) minmax(0,1fr) minmax(0,258px);gap:40px;max-width:none;align-items:stretch}
+.sreel-txt{align-self:center}
+.sreel-pts{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:14px}
+.sreel-pts li{padding-left:16px;border-left:2px solid var(--blue-deep);font-size:.95rem;line-height:1.5;color:#3A3F3A}
+.sreel-pts b{display:block;color:var(--ink);font-size:1rem}
+.s-blue .sreel-pts li{border-color:var(--green);color:#C9D1CA}
+.s-blue .sreel-pts b{color:#fff}
+.sreel-go{display:inline-block;margin-top:20px;font-weight:700;font-size:.95rem;text-decoration:none;color:var(--blue-deep)}
+.s-blue .sreel-go{color:var(--green)}
+.sreel-go:hover{text-decoration:underline;text-underline-offset:4px}
+.sreel-fotos{display:grid;grid-template-rows:1fr 1fr;gap:16px;min-height:0}
+.sreel-fotos a{position:relative;display:block;min-height:0;border-radius:6px;overflow:hidden;color:#fff;text-decoration:none}
+.sreel-fotos img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.19,1,.22,1)}
+.sreel-fotos a:hover img{transform:scale(1.04)}
+.sreel-fotos span{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 12px;font-size:.88rem;font-weight:700;background:linear-gradient(transparent,rgba(13,17,14,.82))}
+@media (max-width:1000px){.sreel{grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:28px}.sreel-fotos{grid-column:1/-1;grid-template:auto/1fr 1fr}.sreel-fotos a{aspect-ratio:16/10}}
+@media (max-width:700px){.sreel{grid-template-columns:1fr;gap:22px}.sreel-fotos{gap:12px}.sreel-fotos a{aspect-ratio:1}}
+@media (prefers-reduced-motion:reduce){.sreel-fotos img{transition:none}}
