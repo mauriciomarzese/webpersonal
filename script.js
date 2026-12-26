@@ -399,6 +399,46 @@ function mmTrack(metaEvent, gaEvent, params) {
   window.addEventListener('scroll', f, { passive: true }); f();
 })();
 
+/* Filtros por rubro: los botones salen de los data-rubro de cada sección */
+(function () {
+  var NOMBRES = {
+    salud: 'Salud', construccion: 'Construcción', indumentaria: 'Indumentaria', hogar: 'Hogar', eventos: 'Eventos',
+    automotor: 'Automotor', servicios: 'Servicios', marketing: 'Marketing',
+    sitios: 'Sitios web', landings: 'Landings', menus: 'Menús digitales'
+  };
+  document.querySelectorAll('[data-filtros]').forEach(function (bar) {
+    var sec = bar.closest('section');
+    var items = [].slice.call(sec.querySelectorAll('[data-rubro]'));
+    var grupos = [].slice.call(sec.querySelectorAll('[data-grupo]'));
+    function rubros(el) { return el.getAttribute('data-rubro').split(' '); }
+    function filtrar(k) {
+      items.forEach(function (el) {
+        var ver = k === 'todos' || rubros(el).indexOf(k) > -1;
+        el.hidden = !ver;
+        if (ver) { if (k !== 'todos') el.classList.add('in'); return; }
+        var v = el.querySelector('video');
+        if (v) v.pause();
+      });
+      grupos.forEach(function (g) { g.hidden = !g.querySelector('[data-rubro]:not([hidden])'); });
+      sec.classList.toggle('filtrado', k !== 'todos');
+      var fila = sec.querySelector('.hx-reels');
+      if (fila) fila.scrollLeft = 0;
+      [].forEach.call(bar.children, function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-f') === k ? 'true' : 'false'); });
+    }
+    ['todos'].concat(Object.keys(NOMBRES)).forEach(function (k) {
+      var n = k === 'todos' ? items.length : items.filter(function (el) { return rubros(el).indexOf(k) > -1; }).length;
+      if (!n) return;
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('data-f', k);
+      b.textContent = k === 'todos' ? 'Todos' : NOMBRES[k];
+      b.addEventListener('click', function () { filtrar(k); });
+      bar.appendChild(b);
+    });
+    filtrar('todos');
+  });
+})();
+
 /* Aparición suave al scrollear */
 (function () {
   var els = [].slice.call(document.querySelectorAll('.rv'));
