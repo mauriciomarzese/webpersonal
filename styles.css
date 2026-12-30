@@ -1473,3 +1473,25 @@ footer .foot-brand,footer .foot-brand p{text-align:left;justify-content:flex-sta
 @media (max-width:1000px){.sreel{grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:28px}.sreel-fotos{grid-column:1/-1;grid-template:auto/1fr 1fr}.sreel-fotos a{aspect-ratio:16/10}}
 @media (max-width:700px){.sreel{grid-template-columns:1fr;gap:22px}.sreel-fotos{gap:12px}.sreel-fotos a{aspect-ratio:1}}
 @media (prefers-reduced-motion:reduce){.sreel-fotos img{transition:none}}
+/* Testimonios: 5 videos. Título arriba y los cinco en una fila; en pantallas chicas se deslizan */
+.h26 .hx-testi{grid-template-columns:minmax(0,1fr);gap:32px}
+@media (min-width:1001px){
+  .h26 .hx-testi-txt{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:40px;align-items:end}
+  .hx-testi-txt .pill{grid-column:1/-1;justify-self:start}
+  .hx-testi-txt h2{grid-row:2/4;max-width:16em}
+  .hx-testi-txt .gbadge{grid-column:2;margin-top:0;justify-content:flex-end}
+  .hx-testi-txt .gmore{grid-column:2;text-align:right;margin-top:8px}
+  .h26 .hx-vids{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+  .h26 .hx-vids .tbar{padding:12px 10px;font-size:.62rem;letter-spacing:.02em;white-space:nowrap}
+  .h26 .hx-vids .tperson{padding:12px 12px 14px;gap:10px}
+  .h26 .hx-vids .tperson strong{font-size:.92rem;line-height:1.25;display:block}
+  .h26 .hx-vids .tperson span{font-size:.78rem;line-height:1.35;display:block;margin-top:3px}
+}
+@media (min-width:641px) and (max-width:1140px){
+  .h26 .hx-vids{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:none}
+  .h26 .hx-vids .tcard{flex:0 0 236px;scroll-snap-align:start}
+}
+@media (min-width:981px){.tgrid.t5{display:flex;flex-wrap:wrap;justify-content:center}.tgrid.t5>*{flex:0 0 calc((100% - 44px)/3)}}
+.vgrid.v5{grid-template-columns:repeat(5,1fr)}
+@media (max-width:980px){.vgrid.v5{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:700px){.vgrid.v5{grid-template-columns:repeat(2,1fr)}.vgrid.v5 .work:last-child:nth-child(odd){grid-column:1/-1;width:calc(50% - 7px);justify-self:center}}
